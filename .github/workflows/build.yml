@@ -1,0 +1,8 @@
+      - name: Unpack zip
+        run: |
+          ls -la
+          for z in *.zip; do
+            echo "=== $z ==="
+            unzip -l "$z" || true
+            unzip -o -FF "$z" || unzip -o "$z" || python3 -c "import zipfile,sys; zipfile.ZipFile('$z').extractall()" || echo "UNZIP_FAILED"
+          done
